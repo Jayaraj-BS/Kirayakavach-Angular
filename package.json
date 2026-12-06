@@ -1,5 +1,5 @@
 {
-  "name": "college-chatbot",
+  "name": "kirayakavach-angular",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:college-chatbot": "node dist/college-chatbot/server/server.mjs"
+    "serve:ssr:kirayakavach-angular": "node dist/kirayakavach-angular/server/server.mjs"
   },
   "private": true,
   "dependencies": {

@@ -3,6 +3,7 @@ import {
   computed, inject, signal,
 } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../environments/environment';
 
 type Risk = 'green' | 'amber' | 'red';
 
@@ -28,6 +29,7 @@ interface Demo {
   explanation: string; fix: string;
 }
 
+
 @Component({
   selector: 'app-root',
   standalone: true, // remove if your app uses NgModule
@@ -38,7 +40,7 @@ interface Demo {
 export class AppComponent implements AfterViewInit, OnDestroy {
   private http = inject(HttpClient);
   private host = inject(ElementRef);
-  private api = 'http://localhost:3000';
+  private api = environment.apiUrl;
 
   // ---------- landing page state ----------
   menuOpen = signal(false);
