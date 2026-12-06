@@ -1,0 +1,264 @@
+<!-- ============ NAV ============ -->
+<header class="nav" [class.scrolled]="scrolled()">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" (click)="go($event, 'top')">
+      <img src="kirayakavach_logo.jpg" alt="KirayaKavach logo" />
+      <span>Kiraya<b>Kavach</b></span>
+    </a>
+
+    <nav class="links" [class.open]="menuOpen()">
+      <a href="#why" (click)="go($event, 'why')">Why it matters</a>
+      <a href="#how" (click)="go($event, 'how')">How it works</a>
+      <a href="#compare" (click)="go($event, 'compare')">Why not ChatGPT?</a>
+      <a href="#faq" (click)="go($event, 'faq')">FAQ</a>
+      <button class="btn small" (click)="scrollTo('scan')">Scan now</button>
+    </nav>
+
+    <button class="burger" aria-label="Toggle menu" [attr.aria-expanded]="menuOpen()"
+            [class.open]="menuOpen()" (click)="menuOpen.set(!menuOpen())">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section id="top" class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">AI rental agreement checker for India</span>
+        <h1>Know what you're signing <span class="grad">before you sign it.</span></h1>
+        <p class="lead">
+          Upload your rental agreement. KirayaKavach reads it clause by clause, flags the risky
+          ones in plain language, and shows you what to ask for instead.
+        </p>
+        <div class="cta">
+          <button class="btn" (click)="scrollTo('scan')">Scan my agreement</button>
+          <button class="btn ghost" (click)="scrollTo('how')">See how it works</button>
+        </div>
+        <ul class="chips">
+          <li>Clause-by-clause review</li>
+          <li>Plain-English explanations</li>
+          <li>Law references</li>
+        </ul>
+      </div>
+
+      <div class="demo">
+        <div class="demo-card">
+          <div class="demo-head">
+            <span class="live"></span> Live example
+          </div>
+          <div class="tabs" role="tablist">
+            @for (d of demos; track d.tab; let i = $index) {
+              <button role="tab" [attr.aria-selected]="demoIndex() === i"
+                      [class.active]="demoIndex() === i" (click)="pickDemo(i)">
+                {{ d.tab }}
+              </button>
+            }
+          </div>
+
+          @if (demo(); as d) {
+            <blockquote [class]="'quote ' + d.risk">"{{ d.clause }}"</blockquote>
+            <div class="verdict">
+              <span [class]="'badge ' + d.risk">{{ d.riskLabel }}</span>
+              <p>{{ d.explanation }}</p>
+            </div>
+            @if (d.fix) {
+              <div class="fix"><b>Ask for instead:</b> {{ d.fix }}</div>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY IT MATTERS ============ -->
+  <section id="why" class="section">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Why it matters</span>
+        <h2>Most tenants sign without reading every line</h2>
+        <p>Problems usually surface at move-out, when the deposit is held back. These are the traps we look for.</p>
+      </div>
+      <div class="grid3">
+        @for (t of traps; track t.title) {
+          <article class="card trap reveal">
+            <div class="icon">{{ t.icon }}</div>
+            <h3>{{ t.title }}</h3>
+            <p>{{ t.text }}</p>
+            <span class="tag" [class.warn]="t.tag === 'Review'">{{ t.tag }}</span>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section id="how" class="section alt">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>From PDF to plain English in four steps</h2>
+      </div>
+      <ol class="steps">
+        @for (s of steps; track s.n) {
+          <li class="step reveal">
+            <span class="num">{{ s.n }}</span>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.text }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ COMPARE ============ -->
+  <section id="compare" class="section">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Why not just ask ChatGPT?</span>
+        <h2>A general chatbot answers. A purpose-built tool is checked.</h2>
+        <p>You can paste an agreement into any AI chat. Here is what KirayaKavach adds on top.</p>
+      </div>
+
+      <div class="compare reveal">
+        <div class="row row-head">
+          <div></div>
+          <div>A general chatbot</div>
+          <div class="us-col">KirayaKavach</div>
+        </div>
+        @for (c of compare; track c.what) {
+          <div class="row">
+            <div class="what">{{ c.what }}</div>
+            <div class="other" data-label="General chatbot">{{ c.other }}</div>
+            <div class="us" data-label="KirayaKavach">
+              {{ c.us }}
+              @if (c.soon) { <span class="soon">In progress</span> }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCAN ============ -->
+  <section id="scan" class="section scan-section">
+    <div class="wrap narrow">
+      <div class="head reveal">
+        <span class="eyebrow">Try it</span>
+        <h2>Scan your agreement</h2>
+        <p>Upload a text-based PDF and get a clause-by-clause report.</p>
+      </div>
+
+      <div class="disclaimer">
+        For information only, not legal advice. While this project is in testing, please use
+        sample agreements and not real personal documents.
+      </div>
+
+      <div class="upload" (dragover)="$event.preventDefault()" (drop)="onDrop($event)">
+        <input id="pdf" type="file" accept="application/pdf" (change)="onPick($event)" hidden />
+        <label for="pdf" class="drop">
+          <span class="drop-icon">📄</span>
+          @if (file(); as f) {
+            <strong>{{ f.name }}</strong>
+            <span>Click to choose a different file</span>
+          } @else {
+            <strong>Drop your PDF here or click to browse</strong>
+            <span>PDF only, max 5 MB</span>
+          }
+        </label>
+        <button class="btn big" [disabled]="!file() || loading()" (click)="scan()">
+          {{ loading() ? 'Scanning…' : 'Scan agreement' }}
+        </button>
+      </div>
+
+      @if (loading()) {
+        <div class="status"><span class="spinner"></span> Reading every clause. This can take 20-40 seconds…</div>
+      }
+      @if (error()) {
+        <div class="status error">{{ error() }}</div>
+      }
+
+      @if (result(); as r) {
+        <div id="results" class="results">
+          <div class="summary">
+            <div class="stat red"><b>{{ r.summary.red }}</b><span>High risk</span></div>
+            <div class="stat amber"><b>{{ r.summary.amber }}</b><span>Review</span></div>
+            <div class="stat green"><b>{{ r.summary.green }}</b><span>Looks fine</span></div>
+          </div>
+
+          <nav class="filters">
+            @for (f of ['all', 'red', 'amber', 'green']; track f) {
+              <button [class.active]="filter() === f" (click)="filter.set($any(f))">{{ f }}</button>
+            }
+          </nav>
+
+          <div class="clauses">
+            @for (c of filtered(); track c.id) {
+              <article [class]="'clause ' + c.analysis.risk_level">
+                <button class="chead" (click)="toggle(c.id)" [attr.aria-expanded]="isOpen(c.id)">
+                  <span [class]="'badge ' + c.analysis.risk_level">{{ c.analysis.risk_level }}</span>
+                  <span class="label">{{ c.label }} · {{ pretty(c.analysis.clause_type) }}</span>
+                  <span class="chev">{{ isOpen(c.id) ? '−' : '+' }}</span>
+                </button>
+                <p class="ctext">{{ c.text }}</p>
+
+                @if (isOpen(c.id)) {
+                  <div class="details">
+                    <h4>What it means</h4>
+                    <p>{{ c.analysis.explanation }}</p>
+                    @if (c.analysis.why_risky) {
+                      <h4>Why it is risky</h4>
+                      <p>{{ c.analysis.why_risky }}</p>
+                    }
+                    @if (c.analysis.suggested_change) {
+                      <h4>Suggested change</h4>
+                      <p>{{ c.analysis.suggested_change }}</p>
+                    }
+                    @if (c.law_reference; as law) {
+                      <div class="law">
+                        <h4>Related law · {{ law.section }} ({{ law.source }})</h4>
+                        <p>{{ law.text }}</p>
+                      </div>
+                    }
+                  </div>
+                }
+              </article>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="section alt">
+    <div class="wrap narrow">
+      <div class="head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Good questions</h2>
+      </div>
+      <div class="faq reveal">
+        @for (f of faqs; track f.q; let i = $index) {
+          <div class="faq-item" [class.open]="faqOpen() === i">
+            <button (click)="toggleFaq(i)" [attr.aria-expanded]="faqOpen() === i">
+              <span>{{ f.q }}</span><i>{{ faqOpen() === i ? '−' : '+' }}</i>
+            </button>
+            @if (faqOpen() === i) { <p>{{ f.a }}</p> }
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap foot-in">
+    <div class="brand light">
+      <img src="kirayakavach_logo.jpg" alt="KirayaKavach logo" />
+      <span>Kiraya<b>Kavach</b></span>
+    </div>
+    <p>Built with Angular, NestJS and AI. Not legal advice. Always read your agreement and consult a lawyer for important decisions.</p>
+  </div>
+</footer>
