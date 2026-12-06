@@ -1,59 +1,88 @@
-# CollegeChatbot
+# KirayaKavach Web
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.17.
+Angular frontend for **KirayaKavach**, an AI rental agreement red-flag scanner for India. Upload a rental agreement PDF and get a clause-by-clause report that flags risky clauses in plain English.
 
-## Development server
+**Live app:** https://kirayakavach.vercel.app
+**Backend repo:** https://github.com/Jayaraj-BS/Kirayakavach-API
 
-To start a local development server, run:
+> Information tool only, not legal advice. Please use sample agreements, not real personal documents, while the project is in testing.
+
+## Screenshots
+
+| Landing page | Scan results |
+|---|---|
+| ![Landing](docs/landing.png) | ![Results](docs/results.png) |
+
+*(Add your screenshots to a `docs/` folder.)*
+
+## Features
+
+- Interactive landing page: live example that rotates through real clause types, common rental traps, how it works, and a comparison against general chatbots
+- Drag-and-drop PDF upload with validation
+- Results with a risk summary (high risk, review, looks fine), filters, and expandable clauses showing explanation, risk reason, suggested fairer wording and the related law section
+- Clear error messages, for example when a non-rental document is uploaded
+- Sticky header with smooth-scroll navigation and a mobile menu
+- Responsive layout for desktop, laptop, tablet and mobile
+- Respects reduced-motion settings
+
+## Tech stack
+
+- Angular (standalone components, signals, built-in control flow)
+- TypeScript, SCSS
+- `HttpClient` talking to the NestJS API
+- Hosted on Vercel
+
+## Run locally
+
+Requires Node.js 20+ and the Angular CLI. Run the [backend](https://github.com/Jayaraj-BS/Kirayakavach-API) first on port 3000.
 
 ```bash
+git clone https://github.com/Jayaraj-BS/Kirayakavach-Angular.git
+cd Kirayakavach-Angular
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open `http://localhost:4200`.
 
-## Code scaffolding
+## Configuration
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+The API URL lives in the environment files:
 
-```bash
-ng generate component component-name
-```
+| File | Used for |
+|---|---|
+| `src/environments/environment.development.ts` | `ng serve`, points to `http://localhost:3000` |
+| `src/environments/environment.ts` | production build, points to the Render URL |
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The frontend holds no API keys. All AI calls happen on the backend.
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Build
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Output goes to `dist/kirayakavach.vercel/browser`.
 
-## Running unit tests
+## Deployment
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Deployed on Vercel:
 
-```bash
-ng test
-```
+- Framework preset: Angular
+- Build command: `ng build`
+- Output directory: `dist/kirayakavach.vercel/browser`
 
-## Running end-to-end tests
+Every push to `main` redeploys automatically. The backend runs on Render's free tier, so the first scan after a period of inactivity can take about a minute.
 
-For end-to-end (e2e) testing, run:
+## Roadmap
 
-```bash
-ng e2e
-```
+- [ ] Downloadable PDF report of results
+- [ ] "Try a sample agreement" button
+- [ ] Installable PWA
+- [ ] Loading skeletons and a "server waking up" message
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Author
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Jayaraj BS**: 
+[LinkedIn](https://www.linkedin.com/in/jayaraj-bs/) 
+[GitHub](https://github.com/Jayaraj-BS)
